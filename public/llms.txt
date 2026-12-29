@@ -7,6 +7,10 @@
 - Primary Contact: info@skyonitsolutions.com
 - Telephone / WhatsApp: +91 70148 65202
 - Location: Rajasthan / India (Serving global and domestic clients)
+- Leadership:
+  - Rajveer Singh Shekhawat — Co-founder & Managing Director (https://www.linkedin.com/in/rajveer-singh-shekhawat-403a5824a/)
+  - Rajat Kumar — Co-founder (https://www.linkedin.com/in/rajat-kumarofficial/)
+- Full Context & FAQs: https://skyonitsolutions.com/llms-full.txt
 - Supported Languages: English, Hindi
 - Key Social Profiles:
   - LinkedIn: https://www.linkedin.com/company/skyon-it-solution/
@@ -42,7 +46,7 @@ SKYON publishes practical, grounded technical guides for founders, engineering t
 - [UP FSDAs Pharmacy Website Mandate 2026: What Retailers Need to Know](https://skyonitsolutions.com/blog/up-fsda-pharmacy-website-mandate-2026/): Practical breakdown of UP FSDA circular FSDA/OC/2026-27/3208 disclosure requirements, weekly stock upload workflows, and local search visibility for medical stores.
 - [The Complete 2026 Guide to Google Algorithm Updates](https://skyonitsolutions.com/blog/complete-2026-guide-google-algorithm-updates/): How core updates, helpful content systems, spam updates, and local search shifts work and how businesses maintain resilient rankings.
 - [How to Rank in Google AI Overviews: A Practical SEO Guide](https://skyonitsolutions.com/blog/how-to-rank-in-google-ai-overviews/): Practical Generative Engine Optimization (GEO/AEO) strategies so AI answer engines and Google AI Overviews cite and recommend your business.
-- [A practical checklist before migrating applications to the cloud](https://skyonitsolutions.com/blog/cloud-infrastructure-checklist/): Essential checklist covering right-sized compute, staging isolation, encrypted secrets, and graceful degradation.
+- [Application & Cloud Migration Checklist: Security, Cost & Cutover](https://skyonitsolutions.com/blog/cloud-infrastructure-checklist/): Complete 5-stage checklist covering dependency mapping, legacy/mainframe modernization, FinOps egress control, IAM security, and rollback-safe cutover.
 - [How workflow automation reduces operational overhead for SMEs](https://skyonitsolutions.com/blog/workflow-automation-for-growing-businesses/): Identifying administrative bottlenecks, connecting existing CRM/messaging APIs, and building reliable audit logs.
 - [A careful starting point for an AI or automation project](https://skyonitsolutions.com/blog/start-an-automation-project/): Guidelines on selecting bounded tasks, keeping human-in-the-loop review, and handling exceptions safely.
 - [When should a business consider custom software?](https://skyonitsolutions.com/blog/when-custom-software-makes-sense/): Objective comparison of buying SaaS vs. building bespoke software, evaluating workflows and ownership costs.

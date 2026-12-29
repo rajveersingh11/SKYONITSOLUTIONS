@@ -1,11 +1,49 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Services from '../../components/sections/Services.astro';
+import { SITE } from '../../config/site';
+import { SERVICES } from '../../data/services';
 
-const title = 'IT Services | SKYON IT SOLUTIONS';
-const description = 'Explore SKYON IT SOLUTIONS services for Indian and international organizations.';
+const title = 'IT Services | Custom Software, AI, Web & SEO | SKYON IT SOLUTIONS';
+const description = 'Explore SKYON IT SOLUTIONS services: sub-second web development, custom software, cloud FinOps, AI automation, UI/UX design, SEO, digital marketing, and IT consulting.';
+
+const servicesCatalogSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: `${SITE.url}/services/`,
+      mainEntity: {
+        '@type': 'OfferCatalog',
+        name: 'SKYON IT SOLUTIONS Services',
+        itemListElement: SERVICES.map((service, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.description,
+            url: `${SITE.url}/services/${service.slug}/`,
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services/` },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(servicesCatalogSchema)} />
+  </Fragment>
   <Services isPage={true} />
 </Layout>

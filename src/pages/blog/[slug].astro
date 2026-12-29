@@ -38,6 +38,10 @@ const articleSchema = hasStructuredData
           image: new URL(ogImage, canonicalURL).href,
           datePublished: post.publishedDate,
           dateModified: post.modifiedDate || post.publishedDate,
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['#blog-post-title', '.aeo-summary'],
+          },
           author: {
             '@type': 'Organization',
             name: post.author,
@@ -167,7 +171,7 @@ const articleSchema = hasStructuredData
           {post.title}
         </h1>
 
-        <p id="blog-post-summary" class="mt-5 text-base md:text-lg leading-relaxed text-text-body">
+        <p id="blog-post-summary" class="aeo-summary mt-5 text-base md:text-lg leading-relaxed text-text-body">
           {post.summary}
         </p>
 

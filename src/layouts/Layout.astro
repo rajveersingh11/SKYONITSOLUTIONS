@@ -35,6 +35,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
   "name": "SKYON IT SOLUTIONS",
+  "alternateName": ["Skyon", "Skyon IT", "Skyon IT Solution"],
   "url": `${SITE.url}/`,
   "logo": `${SITE.url}/favicon.svg`,
   "image": `${SITE.url}/og-image.jpg`,
@@ -42,6 +43,28 @@ const organizationSchema = {
   "telephone": SITE.phone,
   "priceRange": "$$",
   "areaServed": ["IN", "US", "AE", "GB", "Global"],
+  "knowsAbout": [
+    "Website Development",
+    "Custom Software Engineering",
+    "AI & Workflow Automation",
+    "Cloud Infrastructure & FinOps",
+    "Technical SEO & AI Overviews",
+    "IT Consulting & Architecture Audits"
+  ],
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Rajveer Singh Shekhawat",
+      "jobTitle": "Co-founder & Managing Director",
+      "sameAs": "https://www.linkedin.com/in/rajveer-singh-shekhawat-403a5824a/"
+    },
+    {
+      "@type": "Person",
+      "name": "Rajat Kumar",
+      "jobTitle": "Co-founder",
+      "sameAs": "https://www.linkedin.com/in/rajat-kumarofficial/"
+    }
+  ],
   "sameAs": [
     SITE.linkedinUrl,
     SITE.instagramUrl
@@ -70,6 +93,8 @@ const websiteSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content={robotsMeta} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full Context" href="/llms-full.txt" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
