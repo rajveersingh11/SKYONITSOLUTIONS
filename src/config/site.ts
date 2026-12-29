@@ -9,5 +9,6 @@ export const SITE = {
   whatsappUrl: 'https://wa.me/917014865202',
   linkedinUrl: 'https://www.linkedin.com/company/skyon-it-solution/',
   instagramUrl: 'https://www.instagram.com/skyonitsolutions',
+  clutchUrl: 'https://clutch.co/profile/skyon-it-solutions',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
 };

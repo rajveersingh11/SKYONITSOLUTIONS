@@ -22,6 +22,7 @@ export const GET: APIRoute = () => {
     '  - Rajat Kumar — Co-founder (https://www.linkedin.com/in/rajat-kumarofficial/)',
     `- LinkedIn: ${SITE.linkedinUrl}`,
     `- Instagram: ${SITE.instagramUrl}`,
+    `- Clutch: ${SITE.clutchUrl}`,
     '',
     '## Services & Frequently Asked Questions',
     '',
