@@ -54,6 +54,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'plan-a-business-website',
     category: 'Website Planning',
     title: 'Plan a business website around what visitors need to do',
+    seoTitle: 'How to Plan a Business Website for Conversions | SKYON',
+    metaDescription: 'A practical framework to structure your business website around visitor tasks, clear service pages, accessibility, and lead conversion.',
     summary: 'A useful website starts with its audience and purpose, then turns those into clear pages, structured content, and focused next steps.',
     date: '5 October 2026',
     publishedDate: '2026-10-05',
@@ -91,6 +93,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'when-custom-software-makes-sense',
     category: 'Custom Software',
     title: 'When should a business consider custom software?',
+    seoTitle: 'Custom Software vs SaaS: When Should You Build? | SKYON',
+    metaDescription: 'Compare workflows, integration gaps, and 3-year total cost of ownership before deciding between off-the-shelf SaaS and custom software.',
     summary: 'Compare the actual workflow, existing tools, and ongoing ownership costs before deciding whether to build a tailored solution.',
     date: '16 October 2026',
     publishedDate: '2026-10-16',
@@ -127,6 +131,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'start-an-automation-project',
     category: 'AI & Automation',
     title: 'A careful starting point for an AI or automation project',
+    seoTitle: 'How to Start an AI & Automation Project Safely | SKYON',
+    metaDescription: 'Learn how to scope your first AI or workflow automation project with clear boundaries, human-in-the-loop review, and data safeguards.',
     summary: 'Choose a bounded workflow, account for exceptions and sensitive data, and keep an appropriate human review path in place.',
     date: '28 October 2026',
     publishedDate: '2026-10-28',
@@ -163,6 +169,8 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'workflow-automation-for-growing-businesses',
     category: 'AI & Automation',
     title: 'How workflow automation reduces operational overhead for SMEs',
+    seoTitle: 'Workflow Automation for SMEs: Cut Manual Overhead | SKYON',
+    metaDescription: 'Connect CRM, billing, and WhatsApp/email workflows to eliminate manual data entry and speed up client operations without bloated software.',
     summary: 'Eliminate repetitive manual data entry, streamline client communications, and connect fragmented business tools without bloated enterprise software.',
     date: '9 November 2026',
     publishedDate: '2026-11-09',
@@ -198,36 +206,81 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'cloud-infrastructure-checklist',
     category: 'Cloud Solutions',
-    title: 'A practical checklist before migrating applications to the cloud',
-    summary: 'Key considerations around security, predictable monthly costs, database backups, and architecture before deploying production workloads.',
+    title: 'Application & Cloud Migration Checklist: Security, Cost & Cutover',
+    seoTitle: 'Application Migration to Cloud Checklist (2026 Guide) | SKYON',
+    metaDescription: 'Complete checklist before migrating applications or legacy systems to the cloud: dependency mapping, IAM security, FinOps cost control, and zero-downtime cutover.',
+    summary: 'A step-by-step checklist covering dependency mapping, legacy/mainframe modernization, IAM security, FinOps cost control, and rollback-safe cutover.',
     date: '21 November 2026',
     publishedDate: '2026-11-21',
-    readTime: '4 min read',
+    modifiedDate: '2026-12-29',
+    readTime: '6 min read',
     author: 'SKYON Team',
     sections: [
       {
-        heading: 'Right-size your infrastructure from day one',
+        heading: '1. Audit Application Dependencies & Data Gravity',
         paragraphs: [
-          'Cloud costs expand quickly if compute instances and managed databases are provisioned beyond realistic traffic levels. Start with lean, scalable tiers and implement auto-scaling policies based on observed metrics.',
-        ],
-      },
-      {
-        heading: 'Isolate environments and manage secrets securely',
-        paragraphs: [
-          'Development, staging, and production workloads should never share database instances or access keys. Use environment-variable vaults and strict least-privilege IAM roles across all service accounts.',
+          'Before moving any workload to AWS, GCP, or edge infrastructure, map every database connection, third-party webhook, cron job, and file storage path. Unmapped dependencies are the #1 cause of post-migration outages.',
+          'For legacy or mainframe-to-cloud migrations, identify which modules can be lifted as containers versus which tightly coupled components should be refactored behind an API boundary first.',
         ],
         points: [
-          'Separate production data from testing environments',
-          'Automated daily database backups with tested restore routines',
-          'SSL/TLS encryption in transit and at rest',
-          'Uptime monitoring with immediate team alerts',
+          'Document all inbound/outbound ports, API keys, and IP allowlists',
+          'Measure baseline latency, peak CPU/memory, and database IOPS',
+          'Classify sensitive PII/financial tables and data-residency requirements',
         ],
       },
       {
-        heading: 'Design for graceful degradation',
+        heading: '2. Right-Size Compute & Control Egress Costs (FinOps)',
         paragraphs: [
-          'Ensure third-party dependency outages or regional latency spikes do not crash your core application. Implement caching layers, connection pools, and clear health check endpoints.',
+          'Cloud bills expand quickly when instances are over-provisioned or static assets serve directly from paid origin bandwidth. Start with lean, auto-scaling tiers and route static traffic and cached APIs through an edge CDN like Cloudflare to cut egress fees.',
         ],
+        points: [
+          'Set automated billing alerts at 50%, 80%, and 100% of monthly budget',
+          'Offload static assets, images, and public caching to Cloudflare Edge',
+          'Tag every cloud resource by environment (prod, staging) and owner',
+        ],
+      },
+      {
+        heading: '3. Isolate Environments, Secrets & Least-Privilege IAM',
+        paragraphs: [
+          'Development, staging, and production workloads should never share database instances, storage buckets, or access keys. Enforce secret vaults and strict least-privilege IAM roles across all service accounts and CI/CD pipelines.',
+        ],
+        points: [
+          'Separate production data from testing and staging environments',
+          'Automate daily encrypted database backups with tested restore drills',
+          'Enforce TLS 1.3 in transit, KMS encryption at rest, and DNSSEC/DMARC',
+          'Enable real-time uptime and error monitoring with immediate team alerts',
+        ],
+      },
+      {
+        heading: '4. Rehearse Cutover & Rollback Before Launch',
+        paragraphs: [
+          'Never treat production DNS cutover as the first test. Run a full dry-run migration into staging, lower DNS TTLs 48 hours ahead of launch, and verify a documented rollback path in case error rates spike.',
+        ],
+        points: [
+          'Lower DNS TTL to 60–300 seconds 48 hours before cutover',
+          'Verify database replication lag is zero before switching writes',
+          'Keep the previous origin warm in read-only mode during the stabilization window',
+        ],
+      },
+      {
+        heading: '5. Post-Migration Observability & Performance Verification',
+        paragraphs: [
+          'Once live, validate Core Web Vitals (LCP, INP, CLS), HTTP status codes, and automated backup jobs. If you need help planning a zero-downtime migration, explore our <a href="/services/cloud-solutions/" class="text-brand-primary underline hover:text-brand-hover">Cloud Solutions &amp; Infrastructure services</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What should be on an application migration to cloud checklist?',
+        answer: 'A complete checklist covers five stages: (1) dependency and data-gravity mapping, (2) FinOps compute rightsizing and CDN egress offloading, (3) environment isolation, IAM least-privilege, and encrypted backups, (4) low-TTL DNS cutover with a tested rollback plan, and (5) post-migration uptime and Core Web Vitals monitoring.',
+      },
+      {
+        question: 'How do you migrate legacy or mainframe applications to the cloud without downtime?',
+        answer: 'Use a phased strangler-fig pattern: place an API or edge proxy in front of the legacy system, migrate stateless services and databases incrementally with dual-write or CDC replication, rehearse cutover in staging, and switch traffic with low DNS TTLs.',
+      },
+      {
+        question: 'How can we prevent unexpected cloud bills after moving to AWS or GCP?',
+        answer: 'Set hard billing alerts, right-size instances based on observed metrics rather than peak guesses, delete orphaned volumes, and place Cloudflare Edge in front of your origin to cut outbound data transfer (egress) costs by up to 80%.',
       },
     ],
   },
@@ -235,9 +288,12 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'how-to-rank-in-google-ai-overviews',
     category: 'SEO & Digital Marketing',
     title: 'How to Rank in Google AI Overviews: A Practical SEO Guide',
+    seoTitle: 'How to Rank in Google AI Overviews (2026 SEO Guide) | SKYON',
+    metaDescription: 'Learn how Google AI Overviews choose cited sources and the exact technical SEO, E-E-A-T, and structured content steps to earn AI search visibility.',
     summary: 'Search is evolving. Learn how Google AI Overviews select cited sources and which SEO fundamentals, content strategies, and formatting techniques help your website earn visibility in AI-generated search summaries.',
     date: '2 December 2026',
     publishedDate: '2026-12-02',
+    modifiedDate: '2026-12-29',
     readTime: '7 min read',
     author: 'SKYON Team',
     sections: [
@@ -360,14 +416,31 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'How does Google select websites to cite in AI Overviews?',
+        answer: 'Google AI Overviews pull from core search indexing systems, prioritizing pages that rank well organically, answer multi-step questions with clear structure, and demonstrate strong E-E-A-T signals.',
+      },
+      {
+        question: 'Do I need special AI schema markup to appear in AI Overviews?',
+        answer: 'No. Standard Schema.org markup (Article, FAQPage, Organization, Product) that matches visible page content is sufficient, alongside clean semantic HTML and fast Core Web Vitals.',
+      },
+      {
+        question: 'Does traditional SEO still matter for Google AI Overviews?',
+        answer: 'Yes. Crawlability, canonical URLs, internal linking, and helpful people-first content remain prerequisites for being indexed and selected as a supporting link in AI Overviews.',
+      },
+    ],
   },
   {
     slug: 'complete-2026-guide-google-algorithm-updates',
     category: 'SEO & Digital Marketing',
     title: 'The Complete 2026 Guide to Google Algorithm Updates',
+    seoTitle: 'Google Algorithm Updates 2026: Recovery & SEO Guide | SKYON',
+    metaDescription: 'Understand how Google 2026 core and spam updates work, diagnose traffic drops in Search Console, and build E-E-A-T resilience without rushed changes.',
     summary: 'Have you noticed your website getting fewer visitors from Google? Learn how Google algorithm updates work, how to check whether your site was affected, and practical steps to build lasting visibility without rushed changes.',
     date: '14 December 2026',
     publishedDate: '2026-12-14',
+    modifiedDate: '2026-12-29',
     readTime: '8 min read',
     author: 'SKYON Team',
     sections: [
@@ -469,6 +542,20 @@ export const BLOG_POSTS: BlogPost[] = [
           'Websites that focus on authentic expertise, lightning-fast technical performance, transparent business operations, and genuinely helpful problem-solving do not just survive algorithm updates—they thrive because of them.',
           'By aligning your digital strategy with core user value and maintaining pristine technical foundations, you ensure that every future Google update reinforces your website\'s authority and organic reach.',
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I know if my site was hit by a Google algorithm update?',
+        answer: 'Check the Google Search Status Dashboard for confirmed core or spam update dates, then compare 28-day pre- and post-rollout impressions and clicks in Google Search Console before making structural changes.',
+      },
+      {
+        question: 'Should I change URLs or delete pages during a Google core update rollout?',
+        answer: 'No. Core updates take one to three weeks to finish rolling out and fluctuate daily. Wait for the rollout completion notice before auditing affected pages and consolidating thin or overlapping content.',
+      },
+      {
+        question: 'How do you recover rankings after a Google core update?',
+        answer: 'Audit the pages that lost visibility against top-ranking competitors, strengthen first-hand E-E-A-T signals (real case proof, author accountability, direct answers), fix Core Web Vitals bottlenecks, and maintain consistent quality improvements.',
       },
     ],
   },

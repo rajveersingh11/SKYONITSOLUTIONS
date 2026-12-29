@@ -2,13 +2,36 @@
 import { Image } from 'astro:assets';
 import workspaceBackground from '../../backgoundim/Neon Blue Digital Workspace Portfolio.png';
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
 import InternalProduct from '../components/sections/InternalProduct.astro';
 
-const title = 'Our Work & Case Proof | SKYON IT SOLUTIONS';
-const description = 'Explore real-world engineering case studies, verified client web platforms, and internal digital products built by SKYON IT SOLUTIONS.';
+const title = 'Our Work & Case Studies | SKYON IT SOLUTIONS';
+const description = 'Explore live client web platforms, custom applications, and internal digital products engineered by SKYON IT SOLUTIONS for speed and measurable ROI.';
+
+const workSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: `${SITE.url}/work/`,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Our Work', item: `${SITE.url}/work/` },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(workSchema)} />
+  </Fragment>
   <section class="work-hero backdrop-06-work border-b border-hairline px-4 pt-28 pb-16 md:px-8 md:pt-36 md:pb-20">
     <Image
       src={workspaceBackground}

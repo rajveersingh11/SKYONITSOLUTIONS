@@ -1,10 +1,30 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
 import officeBackground from '../../backgoundim/Futuristic Blue Office with Digital Waves.png';
 
-const title = 'About SKYON IT SOLUTIONS';
-const description = 'Learn about our mission, our values, and the team behind SKYON IT SOLUTIONS.';
+const title = 'About SKYON IT SOLUTIONS | Software, AI & Web Engineering';
+const description = 'Meet SKYON IT SOLUTIONS—our founders, engineering values, and end-to-end delivery across custom software, high-speed websites, AI automation, and cloud.';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: title,
+      description,
+      url: `${SITE.url}/about/`,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE.url}/about/` },
+      ],
+    },
+  ],
+};
 
 const values = [
   {
@@ -51,6 +71,9 @@ const founders = [
 ---
 
 <Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+  </Fragment>
   <section class="about-story backdrop-03-about px-4 pt-28 pb-16 text-text-primary md:px-8 md:pt-36 md:pb-20">
     <Image
       src={officeBackground}
